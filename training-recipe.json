@@ -1,0 +1,46 @@
+{
+  "learning_rates": {
+    "generator": 1e-06,
+    "memory": 1e-06,
+    "scene_builder": 1e-06,
+    "image_encoder": 1e-07
+  },
+  "warmup_updates": 600,
+  "lr_horizon": 12000,
+  "decay": "linear-warmup-then-cosine-to-0.1",
+  "global_batch": 32,
+  "world_size": 16,
+  "microbatch": 1,
+  "accumulation": 2,
+  "full_generator": true,
+  "native_lora": false,
+  "full_scene_builder": true,
+  "memory_layers": 30,
+  "raw_model_selection": true,
+  "geometry_losses": [
+    "pmap",
+    "depth",
+    "ray",
+    "cam"
+  ],
+  "task_cycle": [
+    "video",
+    "multi",
+    "single",
+    "multi",
+    "video"
+  ],
+  "captured_frames": 21,
+  "eligible_static_revisit_fraction": 0.25,
+  "revisit_output_frames": 93,
+  "image_supervision": "all valid outputs mean per sample; source geometry once",
+  "history": "own generated; detached at block boundaries",
+  "reference_policy": "chunk_top3_or_time",
+  "global_clip": 1.0,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "adam_eps": 1e-08,
+  "weight_decay": 0
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nanorelive"
+version = "0.1.0.dev2"
+description = "Scene reconstruction, generative video replay, training and evaluation"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+  "torch>=2.5.1",
+  "safetensors>=0.5.3",
+  "huggingface-hub>=1.0",
+  "opencv-python>=4.10",
+  "loopvim @ git+https://github.com/Inception3D/LoopViM.git@fba4b482e07d1664b9be6bc9a0feb88259947fc4",
+]
+
+[project.optional-dependencies]
+demo = ["gsplat==1.5.3", "ninja", "av==18.1.1"]
+train = ["gsplat==1.5.3", "ninja", "torchmetrics==1.9.0"]
+eval = ["gsplat==1.5.3", "ninja", "torchmetrics==1.9.0", "pycolmap==3.12.6", "DISTS-pytorch==0.1"]
+
+[project.scripts]
+nanorelive-scene = "nanorelive.scene:main"
+
+[tool.setuptools]
+packages = ["nanorelive"]
+license-files = ["LICENSE", "LICENSES/*.txt"]
+
+[tool.setuptools.package-data]
+nanorelive = ["assets/prompt.safetensors", "assets/training-seeds.npy", "assets/projection-rng.bin", "web/*"]

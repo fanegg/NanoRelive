@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NanoRelive Viewer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>NanoRelive <span>Viewer</span></h1>
+    <button id="reconnect">Reconnect</button>
+  </header>
+  <main>
+    <section>
+      <div id="view"><canvas width="832" height="480" id="screen"></canvas></div>
+      <div class="row">
+        <span id="status" role="status">Choose an example or open a photo or video.</span>
+        <span id="clock"></span>
+      </div>
+      <div class="row">
+        <button id="play" disabled>Play</button>
+        <input id="time" type="range" min="0" max="0" value="0" aria-label="Recorded time" disabled>
+        <select id="speed" aria-label="Playback speed">
+          <option value="-1">Reverse</option><option value=".5">0.5×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <div class="row" id="views" aria-label="Display">
+        <button data-view="source">Input</button>
+        <button data-view="preview">Gaussians</button>
+        <button data-view="refined" aria-pressed="true">Refined</button>
+        <button data-view="compare">Compare</button>
+        <button id="hold" aria-pressed="false" aria-keyshortcuts="G" title="Hold to see the Gaussian preview" disabled>Hold GS <kbd>G</kbd></button>
+        <button id="same" title="Compare both views when a refined frame is visible" disabled>Same frame</button>
+      </div>
+      <p>Drag the view to look around. Move with W A S D, use Q and E for height, or turn with the arrow keys. Press Space to pause or play.</p>
+    </section>
+    <aside>
+      <h2>Scene</h2>
+      <div class="row">
+        <button id="cats">Two cats</button>
+        <button id="cup">Cup</button>
+        <button id="choose">Open file</button>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" hidden>
+      </div>
+      <div id="crop" hidden>
+        <div class="row" id="clip">
+          <label for="span">Length</label>
+          <select id="span"><option value="9">9 frames</option><option value="21">21 frames</option></select>
+        </div>
+        <label id="begin">Start <input id="start" type="range" min="0" step=".01" value="0"><output id="seconds"></output></label>
+        <label>Crop <input id="shift" type="range" min="0" max="100" value="50"></label>
+        <button id="build" class="primary">Build scene</button>
+      </div>
+      <fieldset id="tools" disabled>
+        <h2>Camera</h2>
+        <div class="row">
+          <button id="anchor" aria-pressed="false">Hold camera</button>
+          <button id="reset">Reset</button>
+        </div>
+        <div id="object" hidden>
+          <h2>Object</h2>
+          <p>Shift-drag the cup to move it.</p>
+          <label>Across <input id="x" type="range" min="-.6" max=".6" step=".005" value="0"></label>
+          <label>Up <input id="y" type="range" min="-.6" max=".6" step=".005" value="0"></label>
+          <label>Depth <input id="z" type="range" min="-.6" max=".6" step=".005" value="0"></label>
+          <label>Turn <input id="turn" type="range" min="-180" max="180" step="1" value="0"></label>
+        </div>
+        <h2>Replay</h2>
+        <div class="row">
+          <button id="record" aria-pressed="false">Record</button>
+          <button id="run" class="primary">Refine</button>
+        </div>
+        <label><input id="auto" type="checkbox" checked> Refine after moving</label>
+        <button id="save" disabled>Save MP4</button>
+      </fieldset>
+    </aside>
+  </main>
+  <dialog id="pair" aria-labelledby="pairTitle">
+    <div class="row">
+      <strong id="pairTitle">Same frame</strong>
+      <form method="dialog"><button autofocus>Close</button></form>
+    </div>
+    <section>
+      <figure><figcaption>Gaussian preview</figcaption><canvas id="pairGS"></canvas></figure>
+      <figure><figcaption>Refined view</figcaption><canvas id="pairRefined"></canvas></figure>
+    </section>
+  </dialog>
+  <footer>WebGPU preview · CUDA refinement · 12 fps playback</footer>
+</body>
+</html>
