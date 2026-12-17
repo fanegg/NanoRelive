@@ -43,7 +43,7 @@ If you only need geometry, clone the repository and run `python -m pip install .
 The scene builder and manifest total 468 MB. Skip the download if you already have both files.
 
 ```bash
-hf download faneggg/NanoRelive scene_builder.safetensors weights.json --revision f2aee87e6356ab42a7d8a8385f88243c5e6408af --local-dir weights
+hf download faneggg/NanoRelive scene_builder.safetensors weights.json --revision 7dee3a654752066db21329171c507008f9954d54 --local-dir weights
 nanorelive-scene examples/two-cats.mp4 --frames 0,24 --weights weights --output scene.safetensors
 ```
 

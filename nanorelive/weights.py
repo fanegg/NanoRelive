@@ -14,7 +14,7 @@ def model_directory(directory=None):
 
     return Path(snapshot_download(
         repo_id="faneggg/NanoRelive",
-        revision="f2aee87e6356ab42a7d8a8385f88243c5e6408af",
+        revision="7dee3a654752066db21329171c507008f9954d54",
         allow_patterns=["weights.json", "scene_builder.safetensors", "generator.safetensors"],
     ))
 

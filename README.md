@@ -101,7 +101,7 @@ The first run may take a few minutes to compile the gsplat CUDA extension. For g
 Download the [scene builder and full video refiner](https://huggingface.co/faneggg/NanoRelive) (7.01 GB) and the [Wan 2.1 tiny autoencoder](https://github.com/madebyollin/taehv) (23 MB).
 
 ```bash
-hf download faneggg/NanoRelive scene_builder.safetensors generator.safetensors weights.json --revision f2aee87e6356ab42a7d8a8385f88243c5e6408af --local-dir weights
+hf download faneggg/NanoRelive scene_builder.safetensors generator.safetensors weights.json --revision 7dee3a654752066db21329171c507008f9954d54 --local-dir weights
 curl -fL https://raw.githubusercontent.com/madebyollin/taehv/1a88a7dcafa06f46866661c0d687654aafa5521b/taew2_1.pth -o weights/taew2_1.pth
 ```
 
