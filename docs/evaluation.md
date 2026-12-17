@@ -59,7 +59,7 @@ To reproduce the operation counts on CPU, run `python -m nanorelive.compute`. Th
 
 ## Timing
 
-[Figure 6](https://fanegg.github.io/nanorelive-page/NanoRelive.pdf#page=6) uses [33 scenes](../splits/timing.tsv) and 105 input configurations on one H100. The paper gives static and dynamic tasks equal weight.
+[Figure 6](https://arxiv.org/pdf/2612.27224#page=6) uses [33 scenes](../splits/timing.tsv) and 105 input configurations on one H100. The paper gives static and dynamic tasks equal weight.
 
 | Rate | Where timing starts | Where timing ends | FPS |
 |---|---|---|---:|

@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://fanegg.github.io/nanorelive-page/"><img src="docs/media/project.svg" height="20" alt="Project page"></a>&nbsp;
-  <a href="https://fanegg.github.io/nanorelive-page/NanoRelive.pdf"><img src="docs/media/paper.svg" height="20" alt="Paper PDF"></a>&nbsp;
+  <a href="https://arxiv.org/abs/2612.27224"><img src="docs/media/paper.svg" height="20" alt="Paper on arXiv (2612.27224)"></a>&nbsp;
   <a href="https://huggingface.co/faneggg/NanoRelive"><img src="docs/media/model-weights.svg" height="20" alt="Model weights on Hugging Face"></a>&nbsp;
   <a href="https://fanegg.github.io/nanorelive-page/play"><img src="docs/media/live-demo.svg" height="20" alt="Live demo"></a>&nbsp;
   <a href="#license"><img src="docs/media/license.svg" height="20" alt="Code license: Apache 2.0"></a>
@@ -169,7 +169,7 @@ In the [joint training command](docs/training.md#joint-training), replace `--loo
 
 ## Performance and limitations
 
-We measured throughput on a single NVIDIA H100 across 33 scenes, weighting static and dynamic tasks equally ([Figure 6](https://fanegg.github.io/nanorelive-page/NanoRelive.pdf#page=6)).
+We measured throughput on a single NVIDIA H100 across 33 scenes, weighting static and dynamic tasks equally ([Figure 6](https://arxiv.org/pdf/2612.27224#page=6)).
 
 | Measurement | What the timer includes | FPS |
 |---|---|---:|
@@ -186,7 +186,7 @@ On [99 scenes from 17 datasets](docs/evaluation.md), NanoRelive achieved the fol
 |---:|---:|---:|---:|
 | 17.85 dB | 0.489 | 0.436 | 0.139 |
 
-Large camera moves can reveal unseen surfaces. The refiner may fill these regions incorrectly or bring back parts of a removed object. [See examples in Figure 29](https://fanegg.github.io/nanorelive-page/NanoRelive.pdf#page=22).
+Large camera moves can reveal unseen surfaces. The refiner may fill these regions incorrectly or bring back parts of a removed object. [See examples in Figure 29](https://arxiv.org/pdf/2612.27224#page=22).
 
 ## Citation
 
@@ -195,9 +195,9 @@ Large camera moves can reveal unseen surfaces. The refiner may fill these region
   title={{NanoRelive}: Interactive Video Replay in Real Time},
   author={Chen, Yue and Chen, Xingyu and Yu, Kaicheng and
           Pons-Moll, Gerard and Xiu, Yuliang},
-  journal={Preprint},
-  url={https://fanegg.github.io/nanorelive-page/NanoRelive.pdf},
-  year={2026}
+  journal={arXiv preprint arXiv:2612.27224},
+  year={2026},
+  url={https://arxiv.org/abs/2612.27224}
 }
 ```
 
