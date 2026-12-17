@@ -195,7 +195,7 @@ Large camera moves can reveal unseen surfaces. The refiner may fill these region
   title={{NanoRelive}: Interactive Video Replay in Real Time},
   author={Chen, Yue and Chen, Xingyu and Yu, Kaicheng and
           Pons-Moll, Gerard and Xiu, Yuliang},
-  journal={arXiv preprint},
+  journal={Preprint},
   url={https://fanegg.github.io/nanorelive-page/NanoRelive.pdf},
   year={2026}
 }
